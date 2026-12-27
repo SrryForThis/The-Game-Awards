@@ -1,0 +1,19 @@
+# Lokale instellingen en wachtwoorden
+.env
+.env.*
+!.env.example
+wp-config.php
+
+# Back-ups en databankexports
+backups/
+*.sql
+*.sql.gz
+*.zip
+*.tar
+*.tar.gz
+*.wpress
+
+# Grote WordPress-bestanden en cache
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
