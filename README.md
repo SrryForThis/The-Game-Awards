@@ -6,7 +6,7 @@
 **Vak:** Appontwikkeling  
 **Project:** WordPress-website  
 **Duur:** 6 weken  
-**Laatste update van dit verslag:** 27 december 2026
+**Laatste update van dit verslag:** 2 januari 2027
 
 ## Inleiding
 
@@ -431,32 +431,41 @@ De echte wachtwoorden en de API-key van de tunnel zet ik niet op GitHub.
 
 ## Back-up en GitHub
 
-Voor een goede overdracht zou de repository minstens deze bestanden moeten bevatten. Dit is het gewenste overzicht, niet een bevestiging dat alle laatste bestanden al op GitHub staan.
+De projectcode, Docker-configuratie, het verslag en de zes laboverslagen staan op GitHub. De 14 actieve eigen plug-ins staan in `wp-content/plugins/`. De vijf oudere importplug-ins staan apart in `tools/import-plugins/`, omdat ze niet meer opnieuw uitgevoerd moeten worden.
 
 ```text
 The-Game-Awards/
 ├── README.md
-├── docker-compose.yml
+├── HERSTEL.md
+├── docker-compose.yaml
+├── docker-compose.herstel.yaml
 ├── .env.example
 ├── .gitignore
-├── laboverslagen/
-└── wp-content/
-    └── plugins/
-        └── eigen PHP-plug-ins
+├── labo-1.md t/m labo-6.md
+├── wp-content/plugins/
+└── tools/import-plugins/
 ```
 
-De volledige databank en de uploads bewaar ik apart als back-up. Bij een overdracht moet ik zorgen dat de databank, uploads en eigen plug-ins van dezelfde versie van de website komen.
+De databank en WordPress-bestanden bewaar ik apart, omdat die niet automatisch op GitHub terechtkomen wanneer ik iets in WordPress aanpas. De volledige back-up bevat gegevens die niet publiek mogen staan, zoals accounts en lokale instellingen.
 
-In `.gitignore` kan ik bijvoorbeeld voorzien dat het echte `.env`-bestand, databankdumps en grote back-ups niet per ongeluk mee geüpload worden:
+### Laatste back-up – 27 december 2026
 
-```gitignore
-.env
-backups/
-*.sql
-*.sql.gz
-```
+Ik heb beide volumes van mijn werkende site via Docker Desktop geëxporteerd naar lokale bestanden:
 
-Ik moet voor het indienen nog vergelijken of de laatste wijzigingen aan de website ook in de repository of de bijhorende back-up zitten. De database-inhoud van WordPress komt namelijk niet automatisch op GitHub terecht wanneer ik in de blokeditor iets verander.
+| Bestand | Grootte |
+| --- | ---: |
+| `worldpressproject_db_data.tar.gz` | 9,42 MB |
+| `worldpressproject_wp_data.tar.gz` | 152 MB |
+
+De back-up staat in de map `The-Game-Awards-backup` bij mijn documenten. Voor het herstel is ook het bijhorende lokale `.env`-bestand nodig. De echte wachtwoorden of API-keys zet ik niet op GitHub.
+
+### Hersteltest van de eindversie – 2 januari 2027
+
+Ik heb in Docker Desktop twee nieuwe volumes gemaakt: `tga-hersteltest_db_data` en `tga-hersteltest_wp_data`. Daarin heb ik de twee back-upbestanden geïmporteerd. Daarna heb ik een aparte Compose-configuratie gebruikt om de website op poort 8300 op te starten.
+
+Met die herstelkopie kon ik de website openen. Ik heb de verschillende pagina's, de genrefilters, de quiz, afbeeldingen en prijsweergave nagekeken en bevestigd dat alles werkte. Het originele project werd daarbij niet overschreven. Er is geen afzonderlijk testlogboek van elke klik of elke game gemaakt.
+
+De test is beschreven in [HERSTEL.md](HERSTEL.md). De bijhorende configuratie staat in [docker-compose.herstel.yaml](docker-compose.herstel.yaml).
 
 ## Wat heb ik getest?
 
@@ -472,7 +481,7 @@ Hieronder staan de controles die tijdens het project of bij de laatste aanpassin
 | Reviews | De weergave is na een probleem opnieuw zichtbaar gemaakt. |
 | Quiz | De oorspronkelijke quiz was zichtbaar tijdens het spelen. |
 | Gsm | De site is via het lokale IP-adres en poort 8080 geopend. |
-| Herstel | De herstelde WordPress-omgeving was bereikbaar. |
+| Herstel | Op 2 januari 2027 is de eindversie opnieuw opgestart vanuit de back-up op poort 8300. De pagina's en de belangrijkste functies werkten volgens mijn controle. |
 | Winners | De pagina, shortcode en aanpassingen zijn opgeslagen. |
 | Laatste afwerking | De aangepaste About Us-pagina en de afwerkingsplug-in zijn in WordPress opgeslagen en opnieuw gecontroleerd via de connector. |
 | PHP | Bij verschillende nieuwe of aangepaste plug-ins is een syntaxcontrole uitgevoerd. |
@@ -487,7 +496,7 @@ Hieronder staan de controles die tijdens het project of bij de laatste aanpassin
 - [ ] De zoekfunctie en filters op Winners testen.
 - [ ] De laatste afwerking visueel controleren op een klein scherm.
 - [ ] Prijzen, platformen, weetjes, nominaties en winnaars nakijken aan de hand van betrouwbare bronnen.
-- [ ] Een nieuwe volledige back-up maken en de herstelprocedure testen.
+- [x] Een nieuwe volledige back-up maken en de herstelprocedure testen (27 december 2026 en 2 januari 2027).
 - [ ] Nakijken of alle nodige bestanden in GitHub staan en of er geen wachtwoorden of API-keys in staan.
 
 ### Als ik de site later echt online wil zetten
